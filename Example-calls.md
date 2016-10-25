@@ -1,0 +1,89 @@
+# Usage Examples
+
+## Set custom request data
+
+```php
+  $graph = new Graph();
+  $graph
+	  ->setBaseUrl("https://graph.microsoft.com/")
+	  ->setApiVersion("beta")
+	  ->setAccessToken($_SESSION['access_token']);
+
+  $user = $graph->createRequest("get", "/me")
+			    ->addHeaders(array("Content-Type" => "application/json"))
+			    ->setReturnType("User")
+			    ->setTimeout("1000")
+			    ->execute();
+
+```
+
+## Get a collection of items
+
+```php
+$docGrabber = $graph->createCollectionRequest("GET", "/me/drive/root/children")
+			        ->setReturnType("DriveItem")
+			        ->setPageSize(2);
+$docs = $docGrabber->getPage();
+
+foreach ($docs as $doc){
+	$docArray[] = $doc->getName();
+}
+
+```
+
+## Send an email
+
+```php
+$mailBody = array( "Message" => array(
+                   "subject" => "Test Email",
+                   "body" => array(
+                       "contentType" => "html",
+                       "content" => DUMMY_EMAIL
+                   ),
+                 "sender" => array(
+                     "emailAddress" => array(
+                         "name" => $name,
+                         "address" => $email
+                     )
+                 ),
+                 "from" => array(
+                     "emailAddress" => array(
+                             "name" => $name,
+                             "address" => $email
+                     )
+                 ),
+                 "toRecipients" => array(
+                     array(
+                       "emailAddress" => array(
+                           "name" => $name,
+                           "address" => $email
+                       
+                  	)
+                 )
+              )
+          )
+   );
+
+$graph->createRequest("POST", "/me/sendMail")
+	  ->attachBody($mailBody)
+	  ->execute();
+
+```
+
+
+## Download an item
+
+```php
+$graph->createRequest("GET", "/me/drive/items/{id}/content")
+	  ->download('C:/dump.docx');
+
+```
+
+
+## Upload an item
+
+```php
+$graph->createRequest("PUT", "/me/drive/root/children/copydoc.docx/content")
+	  ->upload('C:/copydoc.docx');
+
+```
