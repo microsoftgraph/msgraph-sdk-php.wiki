@@ -11,7 +11,7 @@
 
   $user = $graph->createRequest("get", "/me")
 			    ->addHeaders(array("Content-Type" => "application/json"))
-			    ->setReturnType("User")
+			    ->setReturnType(Model\User::class)
 			    ->setTimeout("1000")
 			    ->execute();
 
@@ -21,7 +21,7 @@
 
 ```php
 $docGrabber = $graph->createCollectionRequest("GET", "/me/drive/root/children")
-			        ->setReturnType("DriveItem")
+			        ->setReturnType(Model\DriveItem::class)
 			        ->setPageSize(2);
 $docs = $docGrabber->getPage();
 
