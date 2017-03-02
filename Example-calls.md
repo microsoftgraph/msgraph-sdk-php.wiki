@@ -87,3 +87,6 @@ $graph->createRequest("PUT", "/me/drive/root/children/copydoc.docx/content")
 	  ->upload('C:/copydoc.docx');
 
 ```
+
+## More Examples
+For more end-to-end scenario examples, check out the [functional tests](https://github.com/microsoftgraph/msgraph-sdk-php/tree/master/tests/Functional)
