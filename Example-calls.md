@@ -70,6 +70,32 @@ $graph->createRequest("POST", "/me/sendMail")
 
 ```
 
+## Create an event
+
+```php
+$data = [
+    'Subject' => 'Discuss the Calendar REST API',
+    'Body' => [
+        'ContentType' => 'HTML',
+        'Content' => 'I think it will meet our requirements!',
+    ],
+    'Start' => [
+        'DateTime' => '2017-04-03T10:00:00',
+        'TimeZone' => 'Pacific Standard Time',
+    ],
+    'End' => [
+        'DateTime' => '2017-04-03T11:00:00',
+        'TimeZone' => 'Pacific Standard Time',
+    ],
+];
+$baseId = 'base-ID';
+$calendarId = $baseId . 'calendar-ID';
+$url = "/me/calendars/$calendarId/events";
+$response = $graph->createRequest("POST", $url)
+    ->attachBody($data)
+    ->setReturnType(Event::class)
+    ->execute();
+```
 
 ## Download an item
 
