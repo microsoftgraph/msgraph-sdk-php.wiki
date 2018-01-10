@@ -1,7 +1,5 @@
 # Microsoft Graph SDK Wiki
 
-*This SDK is currently in preview, please continue to provide [feedback](https://github.com/microsoftgraph/msgraph-sdk-php/issues/new) as we iterate towards a production supported library.*
-
 ## What is Microsoft Graph?
 Microsoft Graph is a unified endpoint for accessing data, intelligence, and insights coming from the Microsoft cloud. You can find more information at [graph.microsoft.io](https://graph.microsoft.io/en-us/)
 
