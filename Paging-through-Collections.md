@@ -12,5 +12,13 @@ foreach ($docs as $doc){
 	$docArray[] = $doc->getName();
 }
 ```
-
 This eliminates the need to work with the @odata.nextLink directly.
+
+If you would like to merge the full results into a collection, you can use $isEnd to iterate through all the results:
+
+```php
+while (!$docGrabber->isEnd()) {
+  $docs = array_merge($docs,$docGrabber->getPage());
+}
+```
+
