@@ -45,7 +45,7 @@ class UsageExample
                   ->setReturnType("User")
                   ->execute();
 
-    echo "Hello, I am $user->getGivenName() ";
+    echo "Hello, I am {$user->getGivenName()}.";
 }
 ```
 
